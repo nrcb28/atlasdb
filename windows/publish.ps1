@@ -4,6 +4,9 @@ $ErrorActionPreference = "Stop"
 $target = Join-Path $PSScriptRoot "../build/windows-x64"
 dotnet publish "$PSScriptRoot/AtlasDB.Cli/AtlasDB.Cli.csproj" -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o $target
 if ($LASTEXITCODE -ne 0) { throw "Fallo al publicar C#." }
+if (-not (Test-Path -LiteralPath "$target/atlasdb_native.dll" -PathType Leaf)) {
+    throw "Falta atlasdb_native.dll junto al ejecutable publicado."
+}
 Copy-Item "$PSScriptRoot/README.md" "$target/README.md"
 Copy-Item "$PSScriptRoot/../LICENSE" "$target/LICENSE"
 New-Item -ItemType Directory -Force "$target/examples" | Out-Null
