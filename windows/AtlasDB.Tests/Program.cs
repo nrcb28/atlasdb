@@ -36,7 +36,7 @@ using (Session b = database.CreateSession())
     a.Execute("COMMIT"); Error(() => b.Execute("COMMIT"), 8); b.Execute("ROLLBACK");
     Check(Scalar(a, "SELECT SUM(saldo) FROM t") == 140, "Conflicto global");
     Error(() => a.Execute("SELECT desconocido FROM t"), 2);
-    Check(!JsonDocument.Parse(a.ExecuteJson("SELECT desconocido FROM t")).RootElement.GetProperty("ok").GetBoolean(), "JSON de error");
+    Check(!JsonElement.Parse(a.ExecuteJson("SELECT desconocido FROM t")).GetProperty("ok").GetBoolean(), "JSON de error");
     a.Execute("DELETE FROM t WHERE id=2");
     Check(Scalar(a, "SELECT COUNT(*) FROM t") == 1, "DELETE");
     a.Execute("BEGIN"); a.Execute("INSERT INTO t VALUES (2,'rollback al cerrar',1)");
