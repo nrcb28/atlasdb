@@ -167,3 +167,7 @@ El ejemplo [examples/embed.c](examples/embed.c) incluye creación de tablas, una
 La [referencia SQL](docs/sql.md), el [diseño interno](docs/arquitectura.md), el [formato de almacenamiento](docs/almacenamiento.md) y la [guía de desarrollo](docs/desarrollo.md) detallan el comportamiento y sus límites.
 
 Licencia MIT.
+
+## Laboratorio de reservas
+
+Ejecuta `./build/atlasdb --db ./laboratorio-nuevo --file examples/reservas.sql` con una ruta de datos nueva. Comprueba la secuencia 1 → 2 al deshacer la primera reserva. Tras confirmar la siguiente, queda una plaza en Redes y cero en Sistemas. Reabre esa base con `./build/atlasdb --db ./laboratorio-nuevo --execute 'SELECT SUM(plazas) FROM talleres;'` para comprobar que el total sigue siendo 1.
